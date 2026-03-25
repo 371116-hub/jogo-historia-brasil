@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo: História do Brasil</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #a8e6cf, #dcedc1);
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background-color: #4caf50;
+      color: white;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .hidden {
+      display: none;
+    }
+    #progress {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎮 História do Brasil</h1>
+  <p id="progress"></p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button id="nextBtn" class="hidden">Próxima</button>
+</div>
+
+<script>
+const questions = [
+  {
+    question: "Quem chegou ao Brasil em 1500?",
+    answers: ["Dom Pedro I", "Pedro Álvares Cabral", "Dom Pedro II"],
+    correct: 1
+  },
+  {
+    question: "O Brasil foi colônia de qual país?",
+    answers: ["Espanha", "Portugal", "França"],
+    correct: 1
+  },
+  {
+    question: "Quem proclamou a Independência do Brasil?",
+    answers: ["Dom Pedro I", "Cabral", "Deodoro"],
+    correct: 0
+  },
+  {
+    question: "Quem foi o segundo imperador do Brasil?",
+    answers: ["Dom Pedro I", "Dom Pedro II", "Getúlio Vargas"],
+    correct: 1
+  },
+  {
+    question: "Quem proclamou a República em 1889?",
+    answers: ["Dom Pedro II", "Deodoro da Fonseca", "Cabral"],
+    correct: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+const progressEl = document.getElementById("progress");
+
+function loadQuestion() {
+  feedbackEl.textContent = "";
+  nextBtn.classList.add("hidden");
+
+  const q = questions[current];
+  questionEl.textContent = q.question;
+  answersEl.innerHTML = "";
+  progressEl.textContent = `Pergunta ${current + 1} de ${questions.length}`;
+
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.onclick = () => checkAnswer(index);
+    answersEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  const correct = questions[current].correct;
+  if (index === correct) {
+    feedbackEl.textContent = "✅ Correto!";
+    score++;
+  } else {
+    feedbackEl.textContent = "❌ Errado!";
+  }
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.onclick = () => {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+};
+
+function showResult() {
+  questionEl.textContent = "🎉 Fim do jogo!";
+  answersEl.innerHTML = "";
+  feedbackEl.textContent = `Você acertou ${score} de ${questions.length}!`;
+
+  const restartBtn = document.createElement("button");
+  restartBtn.textContent = "🔄 Jogar novamente";
+  restartBtn.onclick = () => location.reload();
+  answersEl.appendChild(restartBtn);
+
+  progressEl.textContent = "";
+  nextBtn.classList.add("hidden");
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
